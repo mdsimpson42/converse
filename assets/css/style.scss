@@ -955,8 +955,10 @@ h3 a {
 
 .current {
     color: $selected-color !important;
-    padding-bottom: 10px !important;
-    border-bottom: 5px solid $selected-color;
+}
+
+.current::after {
+    width: 100% !important;
 }
 
 .page-header {
@@ -1515,6 +1517,31 @@ hr {
 .menu > .menu-list > li > a {
     padding: 15px 30px;
     margin: 0px;
+    position: relative;
+}
+
+.menu > .menu-list > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 5px;
+    background-color: $selected-color;
+    transition: width 0.5s ease;
+}
+
+.menu > .menu-list > li > a:hover::after {
+    width: 100%;
+}
+
+@keyframes slideUnderline {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
 }
 
 .external-links {
