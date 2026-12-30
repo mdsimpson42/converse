@@ -13,6 +13,16 @@ document.addEventListener('DOMContentLoaded', function () {
     icon.classList.toggle('fa-xmark', isOpen);
   });
 
+  nav.querySelectorAll('.mobile-sub-toggle').forEach(function (toggle) {
+    var submenu = document.getElementById(toggle.getAttribute('aria-controls'));
+    submenu.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      submenu.hidden = !submenu.hidden;
+      toggle.setAttribute('aria-expanded', String(!submenu.hidden));
+    });
+  });
+
   nav.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       nav.classList.remove('is-open');
