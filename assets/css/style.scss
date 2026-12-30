@@ -995,6 +995,8 @@ h3 a {
 }
 
 .main-logo {
+    max-width: 100%;
+    object-fit: contain;
     height: 180px;
 }
 
@@ -1839,6 +1841,8 @@ button:hover {
 }
 
 .mobile-nav-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
     padding: 0;
     border-bottom: 1px solid $border-color;
 }
@@ -1862,7 +1866,22 @@ button:hover {
     padding-bottom: 14px !important;
 }
 
+.mobile-sub-toggle {
+    width: 48px;
+    border: none;
+    background: transparent;
+    color: $text-color !important;
+    margin: 0 !important;
+    padding: 0;
+    box-shadow: none;
+}
+
+.mobile-sub-toggle[aria-expanded="true"] {
+    transform: rotate(180deg);
+}
+
 .mobile-sub-menu {
+    grid-column: 1 / -1;
     list-style: none;
     padding: 0;
     margin: 0;

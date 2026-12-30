@@ -43,13 +43,16 @@
         {% if item.link %}
           <a href="{{ item.link | prepend:site.baseurl }}"
             class="mobile-nav-link {% if page.menu == item.menu %}current{% endif %}">
-            {{item.name}}
+            {{ item.name | remove: ' ▼' }}
           </a>
         {% else %}
           <span class="mobile-nav-link">{{item.name}}</span>
         {% endif %}
         {% if item.sub_items %}
-          <ul class="mobile-sub-menu">
+          <button type="button" class="mobile-sub-toggle" hidden
+            aria-label="{{ item.name | remove: ' ▼' }} submenu"
+            aria-controls="mobile-sub-{{ forloop.index }}" aria-expanded="false">▼</button>
+          <ul class="mobile-sub-menu" id="mobile-sub-{{ forloop.index }}">
             {% for sub in item.sub_items %}
               <li>
                 <a href="{{ sub.link | prepend:site.baseurl }}" class="mobile-nav-sublink">
